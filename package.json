@@ -1,0 +1,24 @@
+{
+  "name": "skillpilot-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SkillPilotAI — Learn Anything. Understand Everything. Create Anything.",
+  "workspaces": [
+    "shared",
+    "backend",
+    "frontend",
+    "video-renderer"
+  ],
+  "scripts": {
+    "dev:backend": "npm --workspace=backend run dev",
+    "dev:frontend": "npm --workspace=frontend run dev",
+    "build:shared": "npm --workspace=shared run build",
+    "build:video": "npm --workspace=video-renderer run build",
+    "build:backend": "npm --workspace=backend run build",
+    "build:frontend": "npm --workspace=frontend run build",
+    "build": "npm run build:shared && npm run build:video && npm run build:backend && npm run build:frontend",
+    "test:backend": "npm --workspace=backend run test",
+    "test:frontend": "npm --workspace=frontend run test",
+    "test": "npm run test:backend && npm run test:frontend"
+  }
+}

@@ -1,0 +1,156 @@
+import type { LucideIcon } from 'lucide-react';
+import {
+  LayoutDashboard,
+  Sparkles,
+  BookOpen,
+  Video,
+  Target,
+  FileText,
+  HelpCircle,
+  Layers,
+  Code2,
+  Globe,
+  CalendarDays,
+  Briefcase,
+  FolderHeart,
+  Settings,
+} from 'lucide-react';
+
+export interface NavModule {
+  id: string;
+  label: string;
+  path: string;
+  icon: LucideIcon;
+  phase: string;
+  ready: boolean;
+  description: string;
+}
+
+export const NAV_MODULES: NavModule[] = [
+  {
+    id: 'dashboard',
+    label: 'Dashboard',
+    path: '/',
+    icon: LayoutDashboard,
+    phase: 'Phase 1',
+    ready: true,
+    description: 'Overview, learning shortcuts, and live system status.',
+  },
+  {
+    id: 'zara',
+    label: 'Zara AI',
+    path: '/zara',
+    icon: Sparkles,
+    phase: 'Phase 3',
+    ready: true,
+    description: 'Universal AI mentor for any subject with streaming explanations.',
+  },
+  {
+    id: 'learn',
+    label: 'Learn Anything',
+    path: '/learn',
+    icon: BookOpen,
+    phase: 'Phase 4',
+    ready: true,
+    description: 'Guided concept breakdowns, analogies, and visual lessons.',
+  },
+  {
+    id: 'video-studio',
+    label: 'Video Studio',
+    path: '/video-studio',
+    icon: Video,
+    phase: 'Phase 6',
+    ready: true,
+    description: 'Subject-aware AI video creation with Remotion and native video engines.',
+  },
+  {
+    id: 'practice',
+    label: 'Practice',
+    path: '/practice',
+    icon: Target,
+    phase: 'Phase 5',
+    ready: true,
+    description: 'Dynamic AI-generated questions, hints, and semantic evaluation.',
+  },
+  {
+    id: 'notes',
+    label: 'AI Notes',
+    path: '/notes',
+    icon: FileText,
+    phase: 'Phase 4',
+    ready: true,
+    description: 'Structured notes, key definitions, and revision summaries.',
+  },
+  {
+    id: 'quizzes',
+    label: 'Quizzes',
+    path: '/quizzes',
+    icon: HelpCircle,
+    phase: 'Phase 7',
+    ready: true,
+    description: 'Configurable topic quizzes with scoring and explanations.',
+  },
+  {
+    id: 'flashcards',
+    label: 'Flashcards',
+    path: '/flashcards',
+    icon: Layers,
+    phase: 'Phase 7',
+    ready: true,
+    description: 'Active-recall cards with self-rating and revision tracking.',
+  },
+  {
+    id: 'code-mentor',
+    label: 'Code Mentor',
+    path: '/code-mentor',
+    icon: Code2,
+    phase: 'Phase 7',
+    ready: true,
+    description: 'Explain, debug, and practice Java, Python, JavaScript, SQL, and more.',
+  },
+  {
+    id: 'research',
+    label: 'Research',
+    path: '/research',
+    icon: Globe,
+    phase: 'Phase 4',
+    ready: true,
+    description: 'Source-backed web research with clickable citations.',
+  },
+  {
+    id: 'planner',
+    label: 'Study Planner',
+    path: '/planner',
+    icon: CalendarDays,
+    phase: 'Phase 7',
+    ready: true,
+    description: 'Editable goals, subjects, schedules, and session tracking.',
+  },
+  {
+    id: 'career',
+    label: 'Career / Placement',
+    path: '/career',
+    icon: Briefcase,
+    phase: 'Phase 7',
+    ready: true,
+    description: 'Skill roadmaps, interview prep, aptitude, and application tracking.',
+  },
+  {
+    id: 'library',
+    label: 'My Library',
+    path: '/library',
+    icon: FolderHeart,
+    phase: 'Phase 4',
+    ready: true,
+    description: 'Saved videos, notes, lessons, and uploaded study materials.',
+  },
+  {
+    id: 'settings',
+    label: 'Settings',
+    path: '/settings',
+    icon: Settings,
+    phase: 'Phase 2',
+    ready: true,
+    description: 'Account, theme preferences, and server-side API connections.',
+  },
+];
