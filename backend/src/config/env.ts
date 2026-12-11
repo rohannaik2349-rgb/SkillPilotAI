@@ -14,7 +14,7 @@ const envSchema = z.object({
   SUPABASE_ANON_KEY: z.string().optional(),
   SUPABASE_SERVICE_ROLE_KEY: z.string().optional(),
   GEMINI_API_KEY: z.string().optional(),
-  GEMINI_MODEL: z.string().default('gemini-2.5-flash'),
+  GEMINI_MODEL: z.string().default('gemini-3.5-flash-lite'),
   TAVILY_API_KEY: z.string().optional(),
   VEO_MODEL: z.string().default('veo-2.0-generate-001'),
   ELEVENLABS_API_KEY: z.string().optional(),

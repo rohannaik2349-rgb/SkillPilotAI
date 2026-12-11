@@ -31,8 +31,8 @@ export async function renderExplainerVideo(params: {
   await fs.mkdir(path.dirname(params.outputPath), { recursive: true });
 
   if (!cachedServeUrl) {
-    // Point to src/index.ts so @remotion/bundler bundles the React compositions directly
-    const entryPoint = path.resolve(__dirname, '../src/index.ts');
+    // Point to compiled dist/index.js so Remotion's Webpack bundler resolves all .js imports cleanly
+    const entryPoint = path.resolve(__dirname, './index.js');
     cachedServeUrl = await bundle({ entryPoint });
   }
 

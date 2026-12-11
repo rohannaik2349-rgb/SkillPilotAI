@@ -86,26 +86,37 @@ export async function generateGeminiText(params: {
     body.systemInstruction = { parts: [{ text: params.systemInstruction }] };
   }
 
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(45000),
-  });
+  let lastStatus = 0;
+  let lastText = '';
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(45000),
+    });
 
-  if (!res.ok) {
-    const text = await res.text();
-    throw mapGeminiHttpError(res.status, text);
+    if (res.ok) {
+      const json = (await res.json()) as {
+        candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+      };
+      const output = json.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '';
+      if (!output) {
+        throw new AppError(502, 'GEMINI_EMPTY_RESPONSE', 'Gemini returned an empty response.');
+      }
+      return output;
+    }
+
+    lastStatus = res.status;
+    lastText = await res.text();
+    if ((res.status === 503 || res.status === 502 || res.status === 429) && attempt < 2) {
+      await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));
+      continue;
+    }
+    break;
   }
 
-  const json = (await res.json()) as {
-    candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
-  };
-  const output = json.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '';
-  if (!output) {
-    throw new AppError(502, 'GEMINI_EMPTY_RESPONSE', 'Gemini returned an empty response.');
-  }
-  return output;
+  throw mapGeminiHttpError(lastStatus, lastText);
 }
 
 export async function generateGeminiJson<T>(params: {
