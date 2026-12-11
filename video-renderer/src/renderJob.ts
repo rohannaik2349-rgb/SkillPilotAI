@@ -2,7 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs/promises';
 import { bundle } from '@remotion/bundler';
-import { renderMedia, selectComposition } from '@remotion/renderer';
+import { makeCancelSignal, renderMedia, selectComposition } from '@remotion/renderer';
 import type { VideoAspectRatio, VideoScript } from '@skillpilot/shared';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -52,28 +52,31 @@ export async function renderExplainerVideo(params: {
     inputProps,
   });
 
-  await renderMedia({
-    composition: {
-      ...composition,
-      width,
-      height,
-      fps,
-      durationInFrames,
-    },
-    serveUrl: cachedServeUrl,
-    codec: 'h264',
-    outputLocation: params.outputPath,
-    inputProps,
-    onProgress: ({ progress }) => {
-      params.onProgress?.(Math.round(progress * 100));
-    },
-    cancelSignal: params.cancelSignal
-      ? ({
-          cancel: () => {},
-          isCancelled: () => params.cancelSignal!.aborted,
-        } as unknown as never)
-      : undefined,
-  });
+  const cancelHandle = params.cancelSignal ? makeCancelSignal() : undefined;
+  const onAbort = () => cancelHandle?.cancel();
+  params.cancelSignal?.addEventListener('abort', onAbort, { once: true });
+
+  try {
+    await renderMedia({
+      composition: {
+        ...composition,
+        width,
+        height,
+        fps,
+        durationInFrames,
+      },
+      serveUrl: cachedServeUrl,
+      codec: 'h264',
+      outputLocation: params.outputPath,
+      inputProps,
+      onProgress: ({ progress }) => {
+        params.onProgress?.(Math.round(progress * 100));
+      },
+      cancelSignal: cancelHandle?.cancelSignal,
+    });
+  } finally {
+    params.cancelSignal?.removeEventListener('abort', onAbort);
+  }
 
   return params.outputPath;
 }
