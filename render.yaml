@@ -1,8 +1,8 @@
 services:
   - type: web
-    name: skillpilot-backend
+    name: skillpilot-ai-backend
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: npm install && npm run build:shared && npm run build:video && npm run build:backend
     startCommand: npm --workspace=backend run start
     healthCheckPath: /api/health
@@ -21,11 +21,17 @@ services:
         sync: false
       - key: GEMINI_API_KEY
         sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
       - key: TAVILY_API_KEY
         sync: false
+      - key: VIDEO_OUTPUT_DIR
+        value: ./tmp/renders
+      - key: MAX_VIDEO_DURATION_SECONDS
+        value: "60"
 
   - type: web
-    name: skillpilot-frontend
+    name: skillpilot-ai-frontend
     runtime: static
     buildCommand: npm install && npm run build:shared && npm run build:frontend
     staticPublishPath: frontend/dist
