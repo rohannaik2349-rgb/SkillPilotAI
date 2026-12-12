@@ -331,3 +331,10 @@ create policy "Users can manage own uploads"
     bucket_id in ('user-uploads', 'generated-videos')
     and (storage.foldername(name))[1] = auth.uid()::text
   );
+
+-- ----------------------------------------------------------------------------
+-- 9. Role Grants (ensure authenticated role can access tables protected by RLS)
+-- ----------------------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
