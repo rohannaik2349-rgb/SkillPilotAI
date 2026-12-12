@@ -3,7 +3,7 @@ services:
     name: skillpilot-ai-backend
     runtime: node
     plan: free
-    buildCommand: npm install && npm run build:shared && npm run build:video && npm run build:backend
+    buildCommand: npm install --include=dev && npm run build:shared && npm run build:video && npm run build:backend
     startCommand: npm --workspace=backend run start
     healthCheckPath: /api/health
     envVars:
@@ -33,7 +33,7 @@ services:
   - type: web
     name: skillpilot-ai-frontend
     runtime: static
-    buildCommand: npm install && npm run build:shared && npm run build:frontend
+    buildCommand: npm install --include=dev && npm run build:shared && npm run build:frontend
     staticPublishPath: frontend/dist
     routes:
       - type: rewrite
