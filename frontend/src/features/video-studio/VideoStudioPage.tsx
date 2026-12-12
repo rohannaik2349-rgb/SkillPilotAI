@@ -20,7 +20,7 @@ import {
   Film,
   Wand2,
 } from 'lucide-react';
-import { apiFetch } from '../../lib/api';
+import { apiFetch, resolveApiUrl } from '../../lib/api';
 import { useAuth } from '../auth/AuthContext';
 
 const EXAMPLE_PROMPTS = [
@@ -492,11 +492,11 @@ export function VideoStudioPage() {
             <div className="space-y-3">
               <video
                 controls
-                src={activeJob.videoUrl}
+                src={resolveApiUrl(activeJob.videoUrl)}
                 className="max-h-[480px] w-full rounded-xl bg-black"
               />
               <a
-                href={activeJob.videoUrl}
+                href={resolveApiUrl(activeJob.videoUrl)}
                 download={`skillpilot-${activeJob.id}.mp4`}
                 className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500"
               >

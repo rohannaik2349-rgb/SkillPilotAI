@@ -16,7 +16,12 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 export function createApp(): express.Express {
   const app = express();
 
-  app.use(helmet());
+  app.set('trust proxy', 1);
+  app.use(
+    helmet({
+      crossOriginResourcePolicy: { policy: 'cross-origin' },
+    }),
+  );
   app.use(
     cors({
       origin: env.FRONTEND_URL.split(',').map((origin) => origin.trim()),
